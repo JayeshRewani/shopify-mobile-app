@@ -1,0 +1,984 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Merchant setup • Shopify mobile app</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#344353;font:16px/1.65 system-ui;overflow-wrap:anywhere}header{position:sticky;top:0;background:#102b30;color:white;display:flex;align-items:center;gap:14px;padding:15px 4%;z-index:4;height:70px}header b{letter-spacing:-.4px;font-size:18px}svg{flex:none}button,input{font:inherit}button{cursor:pointer;background:none;color:inherit;border:1px solid #899b9e;border-radius:7px;padding:5px 11px;font-size:14px}header input{margin-left:auto;width:min(35%,360px);min-width:0;border:1px solid #577074;border-radius:8px;padding:6px 12px;background:#203e43;color:white}input::placeholder{color:#ccd9da}main{display:grid;grid-template-columns:250px minmax(0,840px);gap:5vw;max-width:1250px;margin:auto;padding:0 3%}aside{position:sticky;top:70px;height:calc(100vh - 70px);padding:46px 12px 0 0;overflow:auto;border-right:1px solid #e5e9ed}em,small{font: bold 12px monospace;letter-spacing:1px;color:#04765f}aside a{display:flex;align-items:center;gap:14px;font-weight:550;font-size:15px;text-decoration:none;color:#445362;padding:11px;border-radius:7px;margin:4px 0}aside a:hover,aside a.on{background:#ddf6ee;color:#06614d}aside footer{margin:30px 10px;font-size:14px}progress{width:100%;accent-color:#087861}article{padding:44px 0;border-bottom:2px solid #dae5e4}article,h2,h3{scroll-margin-top:78px}h1,h2,h3,strong{color:#122f36}h1,h2,h3{line-height:1.23;letter-spacing:-.035em}h1{font-size:clamp(32px,4vw,46px);margin:8px 0 16px}h2{margin-top:40px;font-size:25px}h3{margin-top:28px;font-size:20px}a{color:#006b58;text-underline-offset:3px}hr{display:none}.scroll{overflow:auto;border:1px solid #dae5e4;border-radius:12px;margin:24px 0}table{border-collapse:collapse;width:100%;font-size:14px;min-width:550px}td,th{padding:12px;text-align:left;vertical-align:top}th{background:#edf5f3;color:#284941}td{border-top:1px solid #e6edec}tr:hover{background:#f8fbfb}code{font: .91em/1.6 monospace;background:#eef2f6;padding:2px 4px;border-radius:4px;color:#374776}pre{background:#142934;border-radius:12px;padding:16px;overflow:auto;clear:both}pre code{color:#ccf6e7;background:none;padding:0}pre button{float:right;margin-left:12px;color:white}blockquote{margin:22px 0;padding:1px 20px;background:#fff7e6;border-left:4px solid #e9b851;border-radius:5px}.task-list{list-style:none;padding:0}li{margin:8px 0}label{cursor:pointer;display:block;padding-left:30px}input[type=checkbox]{width:17px;height:17px;margin:0 13px -3px -30px;accent-color:#087861}label:has(:checked){color:#548177}.flow{display:grid;grid-template-columns:30% auto;align-items:center;background:#eef8f5;padding:18px;border-radius:12px;font-size:14px}.flow b{grid-row:span 3;text-align:center;color:#06614d}.flow div{border-left:2px solid #91cdbc;padding:7px 15px}#results{position:fixed;top:65px;right:4%;width:min(92%,490px);max-height:65vh;overflow:auto;background:white;box-shadow:0 10px 36px #102b3033;border-radius:10px;z-index:6}#results a,#results span{display:block;text-decoration:none;padding:12px 18px;border-bottom:1px solid #ddd;font-size:14px}#results a:hover{background:#edf5f3}#menu{display:none}
+@media(max-width:850px){main{display:block;padding:0 5%}aside{display:none;position:fixed;left:0;width:280px;background:white;z-index:3;padding:20px;box-shadow:8px 0 35px #1232}aside.open,#menu{display:block}header{gap:8px}header b{font-size:14px}header svg,#print{display:none}header input{width:43%}article{padding-top:28px}}
+@media print{header,aside,button,#results{display:none}main{display:block}article{break-before:page;padding:0}.scroll,pre{overflow:visible}pre{white-space:pre-wrap}pre code{color:black}tr,blockquote,pre{break-inside:avoid}}
+body{font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#394352}header{background:white;color:#151b25;border-bottom:1px solid #e4e8ef;height:68px;padding:0 4%}header span,a,aside a.on,small,em{color:#175abd}header input{background:#f6f8fb;border:1px solid #dee4ed;color:#172333;border-radius:10px}input::placeholder{color:#646e7e}button{border-color:#d5dce6}button:hover{background:#798aa222}.skip{position:fixed;top:-100px;z-index:12;background:white}.skip:focus{top:0}main{grid-template-columns:230px minmax(0,780px) 200px;gap:3.3vw;max-width:1480px}aside{grid-area:1/1;padding-top:40px}aside a{font-weight:500;gap:10px}aside a.on,aside a:hover,#results a:hover{background:#edf4ff;color:#134fa9}aside em,aside small{color:#64748b}aside em{padding-left:10px}aside footer{color:#586479}progress,input[type=checkbox]{accent-color:#2563eb}progress{height:9px;margin:8px 0 16px}section{grid-area:1/2;min-width:0;outline:none}#outline{grid-area:1/3;position:sticky;top:112px;height:fit-content;max-height:75vh;overflow:auto;font-size:14px}#outline a{display:block;color:#647082;border-left:2px solid #e5eaf0;text-decoration:none;padding:5px 12px;line-height:1.45}#outline strong{display:block;margin-bottom:12px}#outline a.on,#outline a:hover{color:#155cca;border-color:#2563eb}article{padding:38px 0 80px;border:0}article>em{font:600 12px Arial;letter-spacing:1px}h1,h2,h3,strong{color:#151d2b}h1{font-size:clamp(32px,3vw,42px)}h2{font-size:24px;border-top:1px solid #e7eaf0;padding-top:27px}h3{font-size:19px}.lead{font-size:18px;line-height:1.55;color:#4d5c71}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cards a,.pager a{border:1px solid #dce3ed;border-radius:13px;padding:19px;text-decoration:none;color:#546175;font-size:14px;line-height:1.5}.cards a:hover,.pager a:hover{border-color:#4580d8;background:#f7faff}.cards svg{color:#2362ca}.cards small{float:right;letter-spacing:0;color:#637288}.cards strong{display:block;margin:9px 0 3px;font-size:17px}.pager{display:flex;gap:12px;margin-top:45px}.pager a{flex:1;color:#175abd}.pager a:last-child{text-align:right}blockquote,.flow,th{background:#f1f6ff;border-color:#427be0;color:#234475}.flow b{color:#1657b3}.flow div{border-color:#aecafa}blockquote:has(strong:first-child){background:#fff7e8;border-color:#efa72c;color:#624209}pre{white-space:pre-wrap;overflow-wrap:anywhere}pre button{margin-bottom:7px}code{color:#324b82}#results{right:10%}#results:empty{display:none}
+@media(max-width:1150px){main{grid-template-columns:225px minmax(0,1fr)}#outline{display:none}}
+@media(max-width:850px){aside{top:68px}#results{right:4%}article{padding-top:26px}}
+@media(max-width:570px){.cards{grid-template-columns:1fr}.cards a{padding:15px}.cards strong{margin-top:4px}.pager a{padding:10px}.scroll{max-width:100%}}
+@media print{article[hidden]{display:block!important}#outline,.pager,.skip{display:none}pre{background:white}pre code{color:black}.cards a{break-inside:avoid}}
+@media screen{
+:root{color-scheme:light dark;--paper:#fff;--ink:#1d1d1f;--secondary:#595960;--soft:#f5f5f7;--edge:#dedee3;--blue:#0066cc;--glass:#ffffffdc;--hint:#eef6ff;--warn:#fff5e1}
+@media(prefers-color-scheme:dark){:root{--paper:#101011;--ink:#f5f5f7;--secondary:#b5b5bc;--soft:#202023;--edge:#38383d;--blue:#65b2ff;--glass:#101011db;--hint:#142941;--warn:#362910}}
+body{background:var(--paper);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;letter-spacing:-.014em;color:var(--ink)}
+h1,h2,h3,strong,header,header span,#outline strong,.flow b,aside a,button,code,th,pre code,aside a.on,label:has(:checked){color:var(--ink)}
+header{background:var(--glass);backdrop-filter:saturate(180%) blur(22px);border-color:var(--edge);height:64px;gap:10px}header b{font-size:20px;letter-spacing:-.8px}header svg{width:22px}header input{background:var(--soft);border:1px solid transparent;color:var(--ink);font-size:14px;border-radius:12px;padding:9px 15px;width:min(32%,300px)}button{border:none;border-radius:30px;font-size:13px;background:var(--soft);padding:7px 14px}#print{color:white;background:#0071e3;padding:6px 17px}input::placeholder{color:var(--secondary)}
+a,em,#outline a.on,#outline a:hover,.pager a,.pager a:last-child,.cards svg{color:var(--blue)}a{text-decoration:none}a:hover{text-decoration:underline}aside a,.cards a,.pager a{ text-decoration:none!important}
+aside,#results,.skip{background:var(--paper);border-color:var(--edge)}aside{padding-top:44px;top:64px}aside a{font-size:14px;padding:10px 12px;border-radius:10px;margin:2px 0}aside nav{margin-top:12px}aside a.on,aside a:hover,#results a:hover,tr:hover{background:var(--soft);color:var(--ink)}aside a.on{font-weight:650}aside a.on small{color:var(--blue)}
+aside footer,aside em,aside small,#outline a,.lead,.cards small,.cards a{color:var(--secondary)}aside em,article>em,.cards small,aside small{font-weight:600;font-family:inherit;font-size:12px;letter-spacing:.025em}#outline a{border-color:var(--edge);font-size:13px}#outline a.on{border-color:var(--blue)}#results a{border-color:var(--edge)}
+article{padding-top:44px}h1{font-size:clamp(34px,3.45vw,52px);line-height:1.08;letter-spacing:-.048em;margin:12px 0 20px}h2{font-size:28px;letter-spacing:-.035em;border-color:var(--edge)}h3{font-size:21px}.lead{font-size:19px;line-height:1.48}.hero{display:block;float:right;width:26%;margin:4px 0 12px 18px}#roadmap{clear:both;border:0;padding:0;margin-top:36px}
+.cards{gap:16px}.cards a{background:var(--soft);border:0;border-radius:21px;padding:23px;font-size:15px;transition:transform .2s,box-shadow .2s}.cards a:hover,.pager a:hover{background:var(--soft);box-shadow:0 5px 20px #0001;transform:translateY(-2px)}.cards svg{width:29px;height:29px}.cards strong{font-size:19px;letter-spacing:-.035em;margin:14px 0 4px}.cards small{font-weight:500}.pager a,.scroll,td{border-color:var(--edge)}pre,code,th{background:var(--soft)}pre{border-radius:15px;padding:20px}pre button{background:var(--paper);color:var(--blue)}.flow,blockquote{background:var(--hint);color:var(--ink);border:0;border-radius:16px}.flow div{border-color:var(--blue)}blockquote:has(strong:first-child){background:var(--warn);color:var(--ink)}progress,input[type=checkbox]{accent-color:#0071e3}
+@media(max-width:850px){header b{font-size:16px}header input{width:40%}aside{height:calc(100vh - 64px)}article{padding-top:26px}}
+@media(max-width:560px){.hero{width:76px;margin:0 0 8px 8px}h1{font-size:34px}h2{font-size:24px}.cards a{padding:18px}.cards strong{margin-top:7px}header{gap:6px}#menu{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.cards a:hover,.pager a:hover{transform:none}.cards a{transition:none}}
+}
+@media print{.hero{display:none}}
+</style>
+<a class="skip" href="#content">Skip to content</a><header><button id=menu aria-label="Toggle chapters">☰</button><svg width="29" height="36" viewBox="0 0 29 36"><rect x="3" y="2" width="23" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path stroke="currentColor" stroke-width="2.5" fill="none" d="M9 16l4 4 7-8M11 29h7"/></svg><b>Merchant <span>Docs</span></b><input type=search aria-label="Search documentation" placeholder="Search docs…" id=q><button id=print onclick="window.print()">Print</button></header>
+<div id=results></div><main><div id="outline"></div><aside><em>SETUP GUIDE</em><nav><a href="#start"><small>00</small>Overview</a><a href="#shopify"><small>01</small>Connect your store</a><a href="#branding"><small>02</small>Branding & identity</a><a href="#firebase"><small>03</small>Push notifications</a><a href="#testing"><small>04</small>Run & test</a><a href="#release"><small>05</small>Build & release</a><a href="#help"><small>06</small>Troubleshooting</a></nav><footer><span id=count></span><progress></progress><button id=reset>Reset progress</button></footer></aside><section id="content" tabindex="-1"><article id="start"><em>00　/　15 MIN</em><svg class="hero" aria-hidden="true" viewBox="0 0 200 190"><defs><linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#85e8ff"/><stop offset=".55" stop-color="#1681ff"/><stop offset="1" stop-color="#3734ce"/></linearGradient><linearGradient id="lilac" x2=".65" y2="1"><stop stop-color="#ebddff"/><stop offset="1" stop-color="#9165f6"/></linearGradient></defs><rect x="47" y="26" width="126" height="126" rx="32" fill="url(#lilac)" transform="rotate(14 110 89)"/><rect x="24" y="35" width="128" height="128" rx="32" fill="url(#sky)" stroke="white" stroke-opacity=".6" transform="rotate(-10 88 99)"/><g transform="rotate(-10 88 99)" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M57 86h62l5 49H52z" fill="white" fill-opacity=".17"/><path d="M73 94V77a15 15 0 0 1 30 0v17"/></g><circle cx="149" cy="141" r="26" fill="#34b967" stroke="var(--paper)" stroke-width="4"/><path d="M138 141l8 8 15-17" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Set up a Shopify mobile app</h1><p class="lead">Turn the DripTrip project into a branded Android app for a Shopify merchant. Follow the six guides in order, from collecting store details to publishing on Google Play.</p><p>The examples use <code>CoolShoes</code> as the new brand. Replace its details with your merchant’s information. The branding and Firebase guides also include optional iOS steps.</p><h2 id="roadmap">Setup guides</h2><div class="cards"><a href="#start-part-c--collect-this-from-the-merchant-before-you-start"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h6l1 4H8z M6 6H4v15h16V6h-2 M8 14l3 3 5-6"/></svg><small>00 · 15 min</small><strong>Prepare for setup ↗</strong>Gather store details, assets and tools.</a><a href="#shopify"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10l2-6h14l2 6q-2 5-6 1-3 4-6 0-4 4-6-1 M5 13v8h14v-8 M10 21v-5h4v5"/></svg><small>01 · 10 min</small><strong>Connect your store ↗</strong>Set the domain and check the connection.</a><a href="#branding"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18q3 0 2-3t3-3q5 0 4-5Q19 3 12 3 M7 11h1 M11 7h1 M16 9h1"/></svg><small>02 · 30 min</small><strong>Apply your branding ↗</strong>Update the name, app ID, icon and colors.</a><a href="#firebase"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"/></svg><small>03 · 15 min</small><strong>Enable notifications ↗</strong>Link Firebase to the new app ID.</a><a href="#testing"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v18H6z M11 18h2 M9 10l2 2 4-4"/></svg><small>04 · 30 min</small><strong>Test on a phone ↗</strong>Check the catalog, checkout and alerts.</a><a href="#release"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15v5h16v-5 M12 15V3 M7 8l5-5 5 5"/></svg><small>05 · 45 min</small><strong>Publish on Google Play ↗</strong>Sign the build and upload the app bundle.</a></div><p>Already working on a build? <a href="#help">Find a fix by error message</a>.</p>
+<hr />
+<h2 id="start-part-a--the-big-picture-in-plain-words">How the app works</h2>
+<p>Think of the app like a <strong>shop window</strong>. It does not own any products itself. It shows what the merchant's Shopify store has.</p>
+<p>Three pieces work together:</p>
+<div class="flow"><b>Phone app</b><div>↔　<strong>Vercel</strong><br>Store design and access token</div><div>↔　<strong>Shopify</strong><br>Products, cart and checkout</div><div>←　<strong>Firebase</strong><br>Push notifications</div></div>
+<ol type="1">
+<li><strong>Phone App (this project).</strong> It draws the screens: Home, Catalog, Product, Bag, Orders, and Account.</li>
+<li><strong>Our Backend (Vercel).</strong> A small website we run. It holds Shopify's secret keys, so the phone never has them. It also stores the merchant's <strong>design</strong> (colors, home page layout).</li>
+<li><strong>Shopify.</strong> It holds the real products, prices, customers, and orders. Payment happens in Shopify's own checkout screen.</li>
+<li><strong>Firebase (Google).</strong> It delivers push notifications to the phone.</li>
+</ol>
+<p><strong>Why this is good for us:</strong> most of the look (colors, home sections, banners) comes from the backend. So for a new merchant you mostly change <strong>a few settings and images</strong>, not the app's code.</p>
+<hr />
+<h2 id="start-part-b--what-changes-per-merchant">What to change for each store</h2>
+<p>Only these things are different for each merchant. Everything else stays the same.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Example (DripTrip today)</th>
+<th>Which doc</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shopify store address</td>
+<td><code>warriortribe-in.myshopify.com</code></td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>Push registration key</td>
+<td><code>reg_...</code></td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>Delete-account web page</td>
+<td><code>https://www.driptrip.in/pages/delete-account</code></td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>App name on the phone</td>
+<td><code>DripTrip</code></td>
+<td>02</td>
+</tr>
+<tr class="odd">
+<td>App ID (package name)</td>
+<td><code>com.driptrip.app</code></td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td>Logo and app icon</td>
+<td><code>driptrip-logo.png</code>, <code>app-icon-1024.png</code></td>
+<td>02</td>
+</tr>
+<tr class="odd">
+<td>Welcome-screen colors and text</td>
+<td><code>src/config/stores/driptrip.json</code></td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td>Firebase file</td>
+<td><code>google-services.json</code></td>
+<td>03</td>
+</tr>
+<tr class="odd">
+<td>Signing key (for Google Play)</td>
+<td><code>driptrip-upload.keystore</code></td>
+<td>05</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="start-part-c--collect-this-from-the-merchant-before-you-start">Collect the merchant’s details</h2>
+<p>Check off each item as you collect it. Do not start Step 1 until every box is filled.</p>
+<p><strong>Store details</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Shopify store address, ending in <code>.myshopify.com</code> (example: <code>coolshoes.myshopify.com</code>)</label></li>
+<li><label><input type="checkbox" />Our Shopify app is <strong>installed</strong> on their store (ask the backend team if unsure)</label></li>
+<li><label><input type="checkbox" />Push <strong>Registration key</strong>. Find it in Shopify Admin → our app → Push notifications → Generate registration key. It starts with <code>reg_</code></label></li>
+<li><label><input type="checkbox" />Delete-account page link (example: <code>https://coolshoes.com/pages/delete-account</code>). Google Play requires this</label></li>
+</ul>
+<p><strong>Brand details</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />App name shown under the icon (short, max ~12 letters. Example: <code>CoolShoes</code>)</label></li>
+<li><label><input type="checkbox" />Short tagline (one line. Example: <code>Sneakers built for the street.</code>)</label></li>
+<li><label><input type="checkbox" />Logo image: PNG, transparent background, wide shape, at least 600px wide</label></li>
+<li><label><input type="checkbox" />App icon image: PNG, <strong>square, 1024 × 1024</strong></label></li>
+<li><label><input type="checkbox" />Main brand color as a code like <code>#971E4F</code> (ask the merchant or pick it from their website)</label></li>
+<li><label><input type="checkbox" />Currency (example: <code>INR</code>)</label></li>
+</ul>
+<p><strong>App identity</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />App ID / package name. Format: <code>com.brandname.app</code>, all small letters, no spaces or dashes (example: <code>com.coolshoes.app</code>). <strong>This can never be changed after the first Google Play upload</strong>, so confirm it with the merchant</label></li>
+</ul>
+<p><strong>Google Play</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Access to the merchant's Google Play Console (or our own account, if we publish for them)</label></li>
+<li><label><input type="checkbox" />Play Store graphics: icon 512 × 512 and feature image 1024 × 500</label></li>
+</ul>
+<hr />
+<h2 id="start-part-d--tools-you-need-on-your-computer">Install the development tools</h2>
+<p>Install these once. If a teammate already set up your computer, skip this.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Why</th>
+<th>Check it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node.js 22 or newer</td>
+<td>Runs the app's code tools</td>
+<td><code>node -v</code></td>
+</tr>
+<tr class="even">
+<td>Android Studio</td>
+<td>Android phone emulator and build tools</td>
+<td>Opens without errors</td>
+</tr>
+<tr class="odd">
+<td>Java JDK 17</td>
+<td>Builds the Android app</td>
+<td><code>java -version</code></td>
+</tr>
+<tr class="even">
+<td>Git</td>
+<td>Gets the project code</td>
+<td><code>git --version</code></td>
+</tr>
+<tr class="odd">
+<td>A code editor (Cursor or VS Code)</td>
+<td>To change files</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then open a terminal in the project folder and run this once:</p>
+<div class="flow"><b>Phone app</b><div>↔　<strong>Vercel</strong><br>Store design and access token</div><div>↔　<strong>Shopify</strong><br>Products, cart and checkout</div><div>←　<strong>Firebase</strong><br>Push notifications</div></div>
+<blockquote>
+<p><strong>Tip:</strong> Before changing anything, make a copy of the project folder for the new merchant (or a new git branch). Never edit the DripTrip copy directly.</p>
+</blockquote>
+<hr />
+</article><article id="shopify"><em>01　/　10 MIN</em><h1>Connect your Shopify store</h1>
+<p>Choose <strong>which Shopify store to show</strong>. After this step, the app loads the new merchant's products instead of DripTrip's.</p>
+<h2 id="shopify-what-you-need-before-starting">Before you begin</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Store address ending in <code>.myshopify.com</code> (from the merchant checklist)</label></li>
+<li><label><input type="checkbox" />Push registration key starting with <code>reg_</code></label></li>
+<li><label><input type="checkbox" />Delete-account page link</label></li>
+<li><label><input type="checkbox" />Confirmation that our Shopify app is installed on the merchant's store</label></li>
+</ul>
+<hr />
+<h2 id="shopify-steps">Steps</h2>
+<p>All changes in this step are in <strong>one file</strong>:</p>
+<pre><code>src/shopify/config.ts</code></pre>
+<p>Open it. You will change up to 5 lines. Keep the quote marks <code>'...'</code> around every value.</p>
+<h3 id="shopify-1-store-address--shop_domain">1. Store address — <code>SHOP_DOMAIN</code></h3>
+<pre class="ts"><code>// Before
+export const SHOP_DOMAIN = &#39;warriortribe-in.myshopify.com&#39;;
+
+// After (example)
+export const SHOP_DOMAIN = &#39;coolshoes.myshopify.com&#39;;</code></pre>
+<blockquote>
+<p>Use the <code>.myshopify.com</code> address, <strong>not</strong> the public website (like <code>coolshoes.com</code>).</p>
+</blockquote>
+<h3 id="shopify-2-loading-screen-logo--logo_url">2. Loading-screen logo — <code>LOGO_URL</code></h3>
+<p>This logo shows for a moment while the app starts. Upload the merchant's logo in <strong>Shopify Admin → Content → Files</strong>, copy its link, and paste it here.</p>
+<pre class="ts"><code>export const LOGO_URL = &#39;https://cdn.shopify.com/s/files/.../coolshoes-logo.png&#39;;</code></pre>
+<h3 id="shopify-3-backend-address--mobile_api_base">3. Backend address — <code>MOBILE_API_BASE</code></h3>
+<p><strong>Usually do not change this.</strong> All merchants share the same backend:</p>
+<pre class="ts"><code>export const MOBILE_API_BASE = &#39;https://shopify-mobile-app-tau.vercel.app&#39;;</code></pre>
+<p>Only change it if the backend team gives you a different address.</p>
+<h3 id="shopify-4-push-registration-key--registration_key">4. Push registration key — <code>REGISTRATION_KEY</code></h3>
+<pre class="ts"><code>// After (example)
+export const REGISTRATION_KEY = &#39;reg_XXXXXXXXXXXXXXXXXXXXXXXX&#39;;</code></pre>
+<p>Where to get it: Shopify Admin → our app → <strong>Push notifications</strong> → <strong>Generate registration key</strong>.</p>
+<blockquote>
+<p>If you leave it empty (<code>''</code>), the app still works, but it will <strong>not</strong> receive push notifications. If someone "rotates" (regenerates) the key later, old app versions stop registering for notifications. Then you must update this line and release a new version.</p>
+</blockquote>
+<h3 id="shopify-5-delete-account-page--delete_account_url">5. Delete-account page — <code>DELETE_ACCOUNT_URL</code></h3>
+<p>The <strong>Account → Delete account</strong> button opens this page. Google Play requires it.</p>
+<pre class="ts"><code>export const DELETE_ACCOUNT_URL = &#39;https://coolshoes.com/pages/delete-account&#39;;</code></pre>
+<p>Leave it empty (<code>''</code>) to hide the button. We don't recommend this, because Google Play may reject the app.</p>
+<hr />
+<h2 id="shopify-how-to-check-it-worked">Verify your changes</h2>
+<p>You can't fully test yet (the app is still named DripTrip). Do this quick check:</p>
+<ol type="1">
+<li><p>Open this link in your browser. Replace the store address with yours:</p>
+<pre><code>https://shopify-mobile-app-tau.vercel.app/api/mobile/bootstrap?shop=coolshoes.myshopify.com</code></pre></li>
+<li><p>You should see text that includes <code>storefrontAccessToken</code>. That means the backend knows this store. ✅</p></li>
+<li><p>If you see an error, our Shopify app is <strong>not installed</strong> on that store yet. Ask the merchant or the backend team to install it. Don't continue until this works.</p></li>
+</ol>
+<hr />
+<h2 id="shopify-what-the-merchant-controls-without-us-good-to-know">What the merchant can update</h2>
+<p>After this step, these come <strong>live from Shopify and our backend</strong>. You don't change them in code:</p>
+<ul>
+<li>Products, prices, photos, sizes, stock (Shopify)</li>
+<li>Collections (Shopify)</li>
+<li>Home page sections, banners, colors, and promo text (the "published design" in our Shopify app)</li>
+</ul>
+<p>So if the merchant says "change the home banner", they do it in <strong>our Shopify app's design editor</strong>. You don't need to rebuild the phone app.</p>
+<hr />
+</article><article id="branding"><em>02　/　30 MIN</em><h1>Customize the brand and app ID</h1>
+<p>Make the app <strong>look like the merchant's brand</strong>: the name under the icon, the logo, the app icon, the welcome-screen colors, and the unique <strong>App ID</strong> that Google Play uses.</p>
+<h2 id="branding-what-you-need-before-starting">Before you begin</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />App name (example: <code>CoolShoes</code>)</label></li>
+<li><label><input type="checkbox" />Tagline (one short line)</label></li>
+<li><label><input type="checkbox" />Logo PNG (wide, transparent background)</label></li>
+<li><label><input type="checkbox" />Square app icon PNG, 1024 × 1024</label></li>
+<li><label><input type="checkbox" />Main brand color (example: <code>#1E3A8A</code>)</label></li>
+<li><label><input type="checkbox" />App ID / package name (example: <code>com.coolshoes.app</code>), <strong>confirmed with the merchant</strong></label></li>
+</ul>
+<blockquote>
+<p>In the examples below, replace <code>CoolShoes</code> / <code>coolshoes</code> with your merchant's name.</p>
+</blockquote>
+<hr />
+<h2 id="branding-part-1--app-name">1. App name</h2>
+<p>The name appears in <strong>4 places</strong>. Change all of them to the same name.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>File</th>
+<th>Line to change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>app.json</code></td>
+<td><code>"displayName": "DripTrip"</code> → <code>"displayName": "CoolShoes"</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>android/app/src/main/res/values/strings.xml</code></td>
+<td><code>&lt;string name="app_name"&gt;DripTrip&lt;/string&gt;</code> → <code>&lt;string name="app_name"&gt;CoolShoes&lt;/string&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>src/shopify/brand.ts</code></td>
+<td><code>export const BRAND_NAME = 'DripTrip';</code> → <code>export const BRAND_NAME = 'CoolShoes';</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>src/components/StoreBoot.tsx</code> and <code>src/components/OnboardingScreen.tsx</code></td>
+<td>Replace the word <code>DripTrip</code> in <code>accessibilityLabel</code> with <code>CoolShoes</code>. Phone screen readers read this label aloud</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Do not</strong> change <code>"name": "MobileAppFrame"</code> in <code>app.json</code>. That is an internal name and must stay the same.</p>
+</blockquote>
+<hr />
+<h2 id="branding-part-2--app-id-package-name">2. App ID (package name)</h2>
+<p>This is the app's <strong>unique ID in the whole world</strong>. Google Play and Firebase use it to recognize the app.</p>
+<blockquote>
+<p>⚠️ <strong>Very important:</strong> After the first Google Play upload, the App ID <strong>can never change</strong>. Double-check the spelling.</p>
+</blockquote>
+<p>Change it in <strong>2 places</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>File</th>
+<th>Before → After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>android/app/build.gradle</code></td>
+<td><code>applicationId "com.driptrip.app"</code> → <code>applicationId "com.coolshoes.app"</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>scripts/run-android.ps1</code> (last lines)</td>
+<td><code>adb shell am start -n com.driptrip.app/com.mobileappframe.MainActivity</code> → <code>adb shell am start -n com.coolshoes.app/com.mobileappframe.MainActivity</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Do not</strong> change <code>namespace "com.mobileappframe"</code> in <code>build.gradle</code>, and do not change <code>com.mobileappframe.MainActivity</code>. Those are internal code folder names. Changing them breaks the app.</p>
+</blockquote>
+<h3 id="branding-app-version">App version</h3>
+<p>In the same <code>android/app/build.gradle</code> file, set the version for a <strong>brand-new</strong> merchant app:</p>
+<pre class="gradle"><code>versionCode 1
+versionName &quot;1.0.0&quot;</code></pre>
+<ul>
+<li><code>versionCode</code> is a whole number. <strong>Add +1 every time you upload a new version to Google Play</strong> (1, 2, 3, ...).</li>
+<li><code>versionName</code> is what users see (1.0.0, 1.0.1, ...).</li>
+</ul>
+<hr />
+<h2 id="branding-part-3--logo-inside-the-app">3. Logo inside the app</h2>
+<p>The app ships with a logo file so it can show the brand even before the internet loads.</p>
+<ol type="1">
+<li><p>Copy the merchant's logo PNG into <code>src/assets/</code> and name it <code>coolshoes-logo.png</code>.</p></li>
+<li><p>Open <code>src/assets/brandLogo.ts</code> and change the file name:</p>
+<pre class="ts"><code>// Before
+export const brandLogo = require(&#39;./driptrip-logo.png&#39;);
+
+// After
+export const brandLogo = require(&#39;./coolshoes-logo.png&#39;);</code></pre></li>
+<li><p>You can delete <code>src/assets/driptrip-logo.png</code> afterwards. This is optional.</p></li>
+</ol>
+<hr />
+<h2 id="branding-part-4--app-icon-the-picture-on-the-phones-home-screen">4. App icon (the picture on the phone's home screen)</h2>
+<ol type="1">
+<li><p>Put the square 1024 × 1024 icon here and <strong>replace</strong> the old file. Keep this exact name:</p>
+<pre><code>assets/brand/app-icon-1024.png</code></pre></li>
+<li><p>Also replace <code>assets/brand/app-icon-512.png</code> with a 512 × 512 version.</p></li>
+<li><p>Open a terminal in the project folder and run:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File ./scripts/generate-launcher-icons.ps1</code></pre></li>
+<li><p>The script creates every icon size Android needs. You should see 5 lines starting with <code>wrote mipmap-...</code>. ✅</p></li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> Keep important parts of the icon away from the edges. Some phones cut the icon into a circle.</p>
+</blockquote>
+<hr />
+<h2 id="branding-part-5--welcome-screen-colors-and-text">5. Welcome-screen colors and text</h2>
+<p>The first screen (welcome / login / sign-up) appears <strong>before</strong> the live design loads. So it uses a local file for its colors and text:</p>
+<pre><code>src/config/stores/driptrip.json</code></pre>
+<blockquote>
+<p><strong>Keep the file name</strong> <code>driptrip.json</code>. Several code files point to that exact name. Change only what's <strong>inside</strong> the file.</p>
+</blockquote>
+<p>Change these fields:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"id"</code></td>
+<td>Short code name, small letters, no spaces</td>
+<td><code>"coolshoes"</code></td>
+</tr>
+<tr class="even">
+<td><code>"name"</code></td>
+<td>Brand name</td>
+<td><code>"CoolShoes"</code></td>
+</tr>
+<tr class="odd">
+<td><code>"logo"</code></td>
+<td>Same logo link as <code>LOGO_URL</code> in Step 01</td>
+<td><code>"https://cdn.shopify.com/..."</code></td>
+</tr>
+<tr class="even">
+<td><code>"tagline"</code></td>
+<td>One-line description</td>
+<td><code>"Sneakers built for the street."</code></td>
+</tr>
+<tr class="odd">
+<td><code>"slogan"</code></td>
+<td>Line on the welcome photo</td>
+<td><code>"Built for the street."</code></td>
+</tr>
+<tr class="even">
+<td><code>"currency"</code></td>
+<td>3-letter money code</td>
+<td><code>"INR"</code></td>
+</tr>
+<tr class="odd">
+<td><code>"promo"</code></td>
+<td>Offer text (display only)</td>
+<td><code>"Use code WELCOME for 10% off"</code></td>
+</tr>
+<tr class="even">
+<td><code>"searchHint"</code></td>
+<td>Search box hint</td>
+<td><code>"Search sneakers"</code></td>
+</tr>
+<tr class="odd">
+<td><code>"trust"</code></td>
+<td>Trust line</td>
+<td><code>"Free shipping over ₹999 · Easy returns"</code></td>
+</tr>
+<tr class="even">
+<td><code>"theme" → "colors"</code></td>
+<td>8 colors in <code>#RRGGBB</code> format</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Colors.</strong> At minimum, change <code>primary</code> and <code>accent</code> to the brand color. All 8 must exist and must look like <code>#123456</code>:</p>
+<pre class="json"><code>&quot;colors&quot;: {
+  &quot;primary&quot;: &quot;#1E3A8A&quot;,
+  &quot;background&quot;: &quot;#FAF8F4&quot;,
+  &quot;text&quot;: &quot;#1A1A1A&quot;,
+  &quot;accent&quot;: &quot;#1E3A8A&quot;,
+  &quot;surface&quot;: &quot;#FFFFFF&quot;,
+  &quot;muted&quot;: &quot;#767A7D&quot;,
+  &quot;border&quot;: &quot;#E6E6E6&quot;,
+  &quot;sale&quot;: &quot;#DA5C41&quot;
+}</code></pre>
+<p><strong>Home sections (<code>"home"</code>).</strong> This is only a backup. The real home page comes from the published design in our Shopify app. Each <code>collectionHandle</code> / <code>handles</code> value must be a <strong>real collection</strong> in the merchant's store, or the app uses a simple fallback home. If you're unsure, set it to an empty list:</p>
+<pre class="json"><code>&quot;home&quot;: []</code></pre>
+<blockquote>
+<p>For the full list of what each design field controls, see <code>UPDATE.md</code> in the project root.</p>
+</blockquote>
+<hr />
+<h2 id="branding-part-6--publish-the-live-design-in-our-shopify-app-not-in-code">6. Publish the live design (in our Shopify app, not in code)</h2>
+<p>The colors and home page users see <strong>inside the shop</strong> come from the <strong>published design</strong> on our backend.</p>
+<ol type="1">
+<li>Open the merchant's Shopify Admin → <strong>our app</strong> → <strong>Design</strong>.</li>
+<li>Set the colors, fonts, banners, and home sections.</li>
+<li>Click <strong>Publish</strong>.</li>
+</ol>
+<p>If no design is published, the app builds a simple design from the merchant's public store.</p>
+<hr />
+<h2 id="branding-part-7--iphone-only-if-youre-releasing-on-ios">7. iPhone (only if you're releasing on iOS)</h2>
+<p>You need a <strong>Mac</strong> with Xcode for this part. Skip it for Android-only releases.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ios/MobileAppFrame/Info.plist</code></td>
+<td><code>&lt;string&gt;DripTrip&lt;/string&gt;</code> → <code>&lt;string&gt;CoolShoes&lt;/string&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>ios/MobileAppFrame.xcodeproj/project.pbxproj</code></td>
+<td>Every <code>PRODUCT_BUNDLE_IDENTIFIER = in.driptrip.app;</code> → your iOS ID (example: <code>com.coolshoes.app</code>)</td>
+</tr>
+<tr class="odd">
+<td>same file</td>
+<td>Every <code>INFOPLIST_KEY_CFBundleDisplayName = DripTrip;</code> → <code>CoolShoes</code></td>
+</tr>
+<tr class="even">
+<td>same file</td>
+<td><code>"DripTrip App Store"</code> profile name → the merchant's provisioning profile name</td>
+</tr>
+<tr class="odd">
+<td><code>ios/MobileAppFrame/Images.xcassets/AppIcon.appiconset/AppIcon-1024.png</code></td>
+<td>Replace with the new 1024 × 1024 icon</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="branding-how-to-check-it-worked">Verify your changes</h2>
+<p>Search the project for leftover DripTrip names. In Cursor or VS Code, press <code>Ctrl + Shift + F</code> and search for:</p>
+<pre><code>DripTrip
+com.driptrip.app</code></pre>
+<p>Matches inside these places are <strong>OK to ignore</strong>:</p>
+<ul>
+<li><code>__tests__/</code> (automatic test files)</li>
+<li><code>src/catalog/data/driptrip.json</code> and <code>src/catalog/mockCatalog.ts</code> (sample data used only by tests)</li>
+<li><code>src/config/stores/driptrip.json</code> (file name only. The content should now be the new brand)</li>
+<li>Internal code names like <code>withDripTripBrand</code>, <code>driptripPushPress</code>, <code>driptrip_push_data</code></li>
+<li><code>release/README.md</code> and <code>UPDATE.md</code> (old notes)</li>
+</ul>
+<p>Everything else should show the new merchant's name.</p>
+<hr />
+</article><article id="firebase"><em>03　/　15 MIN</em><h1>Set up Firebase notifications</h1>
+<p>Push notifications are the pop-up messages on the phone, like "Your order has shipped!" or "Sale starts now!". Google's <strong>Firebase</strong> delivers them.</p>
+<p>Firebase gives us a small settings file called <code>google-services.json</code>. This file is tied to <strong>one App ID</strong>. So every merchant needs <strong>their own</strong> file.</p>
+<blockquote>
+<p>⚠️ If you skip this step, the app <strong>will not build</strong>: Android checks that the App ID in this file matches the App ID in <code>build.gradle</code>.</p>
+</blockquote>
+<h2 id="firebase-what-you-need-before-starting">Before you begin</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />The new App ID from Step 02 (example: <code>com.coolshoes.app</code>)</label></li>
+<li><label><input type="checkbox" />A Google account with access to the Firebase project (ask your team lead which project to use)</label></li>
+</ul>
+<hr />
+<h2 id="firebase-steps">Steps</h2>
+<h3 id="firebase-1-open-firebase">1. Open Firebase</h3>
+<p>Go to <a href="https://console.firebase.google.com">https://console.firebase.google.com</a> and open our project. DripTrip uses <code>shopify-push-notificatio-d0ac6</code>. Ask your lead whether new merchants go in the same project or a new one.</p>
+<h3 id="firebase-2-add-an-android-app">2. Add an Android app</h3>
+<ol type="1">
+<li><p>On the project home page, click <strong>Add app</strong> → the <strong>Android</strong> icon.</p></li>
+<li><p>In <strong>Android package name</strong>, type the <strong>exact App ID</strong> from Step 02:</p>
+<pre><code>com.coolshoes.app</code></pre>
+<blockquote>
+<p>Do <strong>not</strong> type <code>com.mobileappframe</code>. That is the internal code name, not the App ID.</p>
+</blockquote></li>
+<li><p><strong>App nickname</strong> (optional): the merchant's name, for example <code>CoolShoes Android</code>.</p></li>
+<li><p>Leave <strong>Debug signing certificate</strong> empty.</p></li>
+<li><p>Click <strong>Register app</strong>.</p></li>
+</ol>
+<h3 id="firebase-3-download-the-file">3. Download the file</h3>
+<ol type="1">
+<li><p>Click <strong>Download google-services.json</strong>.</p></li>
+<li><p>Copy the downloaded file into <strong>both</strong> of these places, replacing the old file:</p>
+<pre><code>android/app/google-services.json      ← Android actually uses this one
+google-services.json                  ← project root (backup copy)</code></pre></li>
+<li><p>Click <strong>Next</strong> → <strong>Next</strong> → <strong>Continue to console</strong> in Firebase. You <strong>don't</strong> need to add any code. The project already has it.</p></li>
+</ol>
+<h3 id="firebase-4-give-the-backend-permission-to-send">4. Give the backend permission to send</h3>
+<p>Our backend sends the notifications through Firebase. Tell the backend team:</p>
+<ul>
+<li>the merchant's store address (<code>coolshoes.myshopify.com</code>)</li>
+<li>the Firebase project name</li>
+<li>the new App ID</li>
+</ul>
+<p>They connect the merchant's store to Firebase on the server side.</p>
+<h3 id="firebase-5-iphone-only-if-releasing-on-ios">5. iPhone (only if releasing on iOS)</h3>
+<p>In the same Firebase project, click <strong>Add app</strong> → <strong>iOS</strong>. Enter the iOS bundle ID from Step 02 Part 7. Download <code>GoogleService-Info.plist</code> and give it to whoever builds on the Mac. iOS also needs an Apple push key (APNs) uploaded in Firebase → Project settings → Cloud Messaging.</p>
+<hr />
+<h2 id="firebase-how-to-check-it-worked">Verify your changes</h2>
+<ol type="1">
+<li><p>Open <code>android/app/google-services.json</code> in the editor.</p></li>
+<li><p>Find the line <code>"package_name"</code>. It must show your new App ID:</p>
+<pre class="json"><code>&quot;package_name&quot;: &quot;com.coolshoes.app&quot;</code></pre></li>
+<li><p>It must exactly match <code>applicationId</code> in <code>android/app/build.gradle</code>. ✅</p></li>
+</ol>
+<p>You'll send a real test notification in Step 04.</p>
+<hr />
+</article><article id="testing"><em>04　/　30 MIN</em><h1>Run and test the app</h1>
+<p>Install a <strong>test version</strong> of the new merchant app on a phone (real or emulator), so you can check that everything works <strong>before</strong> you send it to Google Play.</p>
+<h2 id="testing-what-you-need-before-starting">Before you begin</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Steps 01, 02, and 03 finished</label></li>
+<li><label><input type="checkbox" />An Android phone with <strong>USB debugging</strong> turned on, connected by cable. Or an emulator started from Android Studio → Device Manager</label></li>
+<li><label><input type="checkbox" /><code>npm install</code> already run once (see Step 00)</label></li>
+</ul>
+<blockquote>
+<p><strong>How to turn on USB debugging:</strong> on the phone go to Settings → About phone → tap <strong>Build number</strong> 7 times. Then go to Settings → Developer options → turn on <strong>USB debugging</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="testing-steps">Steps</h2>
+<p>You need <strong>two terminal windows</strong>, both opened in the project folder.</p>
+<h3 id="testing-terminal-1--start-the-code-server">Terminal 1 — start the code server</h3>
+<pre><code>npm start</code></pre>
+<p>Leave this window open the whole time. It sends the app's code to the phone.</p>
+<h3 id="testing-terminal-2--install-the-app-on-the-phone">Terminal 2 — install the app on the phone</h3>
+<pre><code>npm run android</code></pre>
+<p>The first time takes <strong>5–10 minutes</strong>. When it finishes, the app opens on the phone by itself.</p>
+<blockquote>
+<p>If the phone says "Drive M: is already used", see <a href="#help">Troubleshooting</a>.</p>
+</blockquote>
+<hr />
+<h2 id="testing-test-checklist-do-all-of-these">Test each feature</h2>
+<p>Tick each one. If one fails, check <a href="#help">Troubleshooting</a>.</p>
+<h3 id="testing-brand">Brand</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />The phone's home screen shows the <strong>new app icon</strong> and <strong>new app name</strong></label></li>
+<li><label><input type="checkbox" />The welcome screen shows the <strong>new logo</strong>, brand name, and slogan</label></li>
+<li><label><input type="checkbox" />Nothing says "DripTrip" anywhere</label></li>
+</ul>
+<h3 id="testing-store">Store</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Tap <strong>Skip</strong> → the shop opens and shows the <strong>merchant's products</strong></label></li>
+<li><label><input type="checkbox" />Colors match the merchant's brand (from the published design)</label></li>
+<li><label><input type="checkbox" />Catalog tab: products load. Scroll down → more products load</label></li>
+<li><label><input type="checkbox" />Search finds a product by name</label></li>
+<li><label><input type="checkbox" />Open a product → photos, price, and sizes show correctly</label></li>
+</ul>
+<h3 id="testing-bag-and-checkout">Bag and checkout</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Add to bag</strong> works. The bag count goes up</label></li>
+<li><label><input type="checkbox" />Close the app completely and open it again → the bag still has the item</label></li>
+<li><label><input type="checkbox" />Tap <strong>Checkout</strong> → Shopify's checkout screen opens with the right store name</label></li>
+<li><label><input type="checkbox" />(Optional) Place a test order using Shopify's test payment mode → a "Thank you" screen appears, then the order tracking screen</label></li>
+</ul>
+<h3 id="testing-account">Account</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Sign up / Log in with a test customer account works</label></li>
+<li><label><input type="checkbox" /><strong>Account → Delete account</strong> opens the merchant's delete-account page</label></li>
+</ul>
+<h3 id="testing-push-notifications">Push notifications</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />On first open, the phone asks "Allow notifications?" → tap <strong>Allow</strong></label></li>
+<li><label><input type="checkbox" />Send a test push from Shopify Admin → our app → <strong>Push notifications</strong> → it arrives on the phone</label></li>
+<li><label><input type="checkbox" />Tapping the notification opens the right screen in the app</label></li>
+</ul>
+<hr />
+<h2 id="testing-when-everything-passes">Prepare for release</h2>
+<p>Your merchant app works. 🎉 Save your changes, for example with a git commit on the merchant's branch, before building the release.</p>
+<hr />
+</article><article id="release"><em>05　/　45 MIN</em><h1>Release the app on Google Play</h1>
+<p>Build the <strong>final, signed app files</strong> and upload the app bundle to Google Play:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.aab</code> (App Bundle)</td>
+<td>Upload this to <strong>Google Play</strong></td>
+</tr>
+<tr class="even">
+<td><code>.apk</code></td>
+<td>Install directly on test phones, or share with the merchant to try</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="release-what-you-need-before-starting">Before you begin</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Every item in Step 04's test checklist passed</label></li>
+<li><label><input type="checkbox" />Access to the Google Play Console account</label></li>
+<li><label><input type="checkbox" />Play Store graphics: icon 512 × 512, feature image 1024 × 500, and at least 2 phone screenshots</label></li>
+<li><label><input type="checkbox" />The merchant's privacy policy link</label></li>
+</ul>
+<hr />
+<h2 id="release-part-1--create-the-signing-key-only-once-per-merchant">1. Create the signing key (only ONCE per merchant)</h2>
+<p>Google Play needs every update to be signed with the <strong>same key</strong>. Think of it as the merchant app's <strong>master key</strong>.</p>
+<blockquote>
+<p>⚠️ <strong>Losing the key or password can block updates. See <a href="#help">Troubleshooting</a> for upload-key reset guidance.</strong> Back it up in at least 2 safe places, like the team password manager and a private drive.</p>
+</blockquote>
+<h3 id="release-1-make-the-key">1. Make the key</h3>
+<p>Open a terminal in the <code>android/app</code> folder and run this. Replace <code>coolshoes</code> with your merchant name:</p>
+<pre><code>keytool -genkeypair -v -storetype PKCS12 -keystore coolshoes-upload.keystore -alias coolshoes-upload -keyalg RSA -keysize 2048 -validity 10000</code></pre>
+<ul>
+<li>It asks for a <strong>password</strong>. Make a strong one and <strong>write it down</strong> in the password manager.</li>
+<li>It asks for your name, company, and so on. Fill them in. They're not important.</li>
+<li>You now have a new file: <code>android/app/coolshoes-upload.keystore</code>.</li>
+</ul>
+<h3 id="release-2-tell-the-build-where-the-key-is">2. Tell the build where the key is</h3>
+<p>Create a new file <code>android/keystore.properties</code> with this content. Use your own values:</p>
+<pre><code>storeFile=coolshoes-upload.keystore
+storePassword=YOUR_PASSWORD
+keyAlias=coolshoes-upload
+keyPassword=YOUR_PASSWORD</code></pre>
+<blockquote>
+<p>These files are <strong>ignored by git on purpose</strong>, so they never get uploaded to the code repository. Keep them only on your computer and in the backup locations.</p>
+</blockquote>
+<blockquote>
+<p>If <code>keystore.properties</code> is missing, the build still finishes, but it uses a <strong>test key</strong>. Google Play rejects test-key builds. Always check that this file exists before building for Play.</p>
+</blockquote>
+<hr />
+<h2 id="release-part-2--set-the-version">2. Set the version</h2>
+<p>Open <code>android/app/build.gradle</code>:</p>
+<pre class="gradle"><code>versionCode 1
+versionName &quot;1.0.0&quot;</code></pre>
+<ul>
+<li><strong>First upload:</strong> <code>versionCode 1</code>, <code>versionName "1.0.0"</code>.</li>
+<li><strong>Every later update:</strong> increase <code>versionCode</code> by 1 (2, 3, 4, ...) and update <code>versionName</code> (1.0.1, 1.1.0, ...).</li>
+</ul>
+<p>Google Play <strong>rejects</strong> an upload if <code>versionCode</code> is not higher than the last one.</p>
+<hr />
+<h2 id="release-part-3--set-the-output-file-names">3. Set the output file names</h2>
+<p>Open <code>scripts/build-release.ps1</code>. Near the bottom, the output files are named <code>DripTrip-1.0.2</code>. Change all <strong>3</strong> places to your merchant name and version:</p>
+<pre class="powershell"><code># Before
+&#39;DripTrip-1.0.2.apk&#39;
+&#39;DripTrip-1.0.2.aab&#39;
+&#39;DripTrip-1.0.2.*&#39;
+
+# After (example)
+&#39;CoolShoes-1.0.0.apk&#39;
+&#39;CoolShoes-1.0.0.aab&#39;
+&#39;CoolShoes-1.0.0.*&#39;</code></pre>
+<hr />
+<h2 id="release-part-4--build">4. Build</h2>
+<p>Open a terminal in the project folder and run:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File ./scripts/build-release.ps1</code></pre>
+<p>What happens (you don't need to do anything):</p>
+<ol type="1">
+<li>It copies the project to a short folder <code>C:\dtrip</code>, because Windows has a limit on long file paths.</li>
+<li>It packs the app's code.</li>
+<li>It builds and signs the <code>.apk</code> and <code>.aab</code>.</li>
+<li>It puts them in the project's <code>release/</code> folder.</li>
+</ol>
+<p>It takes <strong>10–20 minutes</strong>. At the end you'll see <code>Release artifacts ready in ...</code>. ✅</p>
+<blockquote>
+<p><strong>Tip:</strong> Install the <code>.apk</code> on a phone one last time and quickly repeat the Step 04 checklist.</p>
+</blockquote>
+<hr />
+<h2 id="release-part-5--upload-to-google-play">5. Upload to Google Play</h2>
+<ol type="1">
+<li>Open <a href="https://play.google.com/console">Google Play Console</a>.</li>
+<li>Click <strong>Create app</strong>.
+<ul>
+<li>App name: the merchant's name (example: <code>CoolShoes</code>)</li>
+<li>Default language, <strong>App</strong> (not Game), <strong>Free</strong></li>
+<li>Accept the declarations → <strong>Create app</strong></li>
+</ul></li>
+<li>Go to <strong>Testing → Internal testing</strong> first (recommended) → <strong>Create new release</strong>.
+<ul>
+<li>Accept <strong>Play App Signing</strong> when asked.</li>
+<li>Upload the <code>.aab</code> file from the <code>release/</code> folder.</li>
+<li>Release notes: for example "First release".</li>
+<li><strong>Save</strong> → <strong>Review release</strong> → <strong>Start rollout</strong>.</li>
+</ul></li>
+<li>Fill in everything under <strong>App content</strong> (left menu):
+<ul>
+<li>Privacy policy link</li>
+<li>App access: explain that login is optional, or give a test account</li>
+<li>Ads: <strong>No</strong></li>
+<li>Content rating questionnaire</li>
+<li>Target audience</li>
+<li>Data safety. The app collects email (for login), purchase history, and a device ID (for push notifications)</li>
+<li><strong>Account deletion</strong>: paste the same <code>DELETE_ACCOUNT_URL</code> from Step 01</li>
+</ul></li>
+<li>Fill in <strong>Store listing</strong>: short description, full description, icon 512 × 512, feature graphic 1024 × 500, and screenshots.</li>
+<li>After internal testing looks good, go to <strong>Production → Create new release</strong> and promote the same build.</li>
+</ol>
+<p>Google usually reviews a new app in <strong>1–7 days</strong>.</p>
+<hr />
+<h2 id="release-part-6--keep-a-record">6. Keep a record</h2>
+<p>Create a small record for this merchant, for example <code>release/README.md</code>, with:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>App name</td>
+<td>CoolShoes</td>
+</tr>
+<tr class="even">
+<td>App ID</td>
+<td>com.coolshoes.app</td>
+</tr>
+<tr class="odd">
+<td>Version name / code</td>
+<td>1.0.0 / 1</td>
+</tr>
+<tr class="even">
+<td>Shop</td>
+<td>coolshoes.myshopify.com</td>
+</tr>
+<tr class="odd">
+<td>Keystore file + alias</td>
+<td>coolshoes-upload.keystore / coolshoes-upload</td>
+</tr>
+<tr class="even">
+<td>Where the keystore backup is</td>
+<td>(password manager entry name)</td>
+</tr>
+<tr class="odd">
+<td>Firebase project</td>
+<td>...</td>
+</tr>
+<tr class="even">
+<td>Release date</td>
+<td>...</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="release-releasing-an-update-later">Releasing an update later</h2>
+<ol type="1">
+<li>Make your changes.</li>
+<li>Increase <code>versionCode</code> (+1) and <code>versionName</code>.</li>
+<li>Update the file names in <code>scripts/build-release.ps1</code>.</li>
+<li>Run the build again (Part 4). It uses the <strong>same keystore</strong>.</li>
+<li>In Play Console, create a new release and upload the new <code>.aab</code>.</li>
+</ol>
+<blockquote>
+<p>Remember: changes to <strong>design, products, banners, and promos</strong> do <strong>not</strong> need a new release. The merchant changes them in Shopify or in our app's design editor, and phones update automatically.</p>
+</blockquote>
+<hr />
+</article><article id="help"><em>06　/　REFERENCE</em><h1>Troubleshoot common issues</h1><p>Find the problem you see in the left column, then follow the fix.</p>
+<h2 id="help-when-setting-up-the-store-step-01">When setting up the store (Step 01)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Why it happens</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bootstrap link shows an error, or "Store connection failed"</td>
+<td>Our Shopify app is not installed on that store, or the store address is wrong</td>
+<td>Check <code>SHOP_DOMAIN</code> ends in <code>.myshopify.com</code>. Ask the merchant to install our app</td>
+</tr>
+<tr class="even">
+<td>App shows a loading screen with <strong>Try again</strong></td>
+<td>The phone can't reach the backend or Shopify</td>
+<td>Check the phone's internet. Open the bootstrap link from Step 01 in a browser</td>
+</tr>
+<tr class="odd">
+<td>Error: "release build still points at a temporary dev tunnel"</td>
+<td><code>MOBILE_API_BASE</code> has a <code>trycloudflare.com</code> test address</td>
+<td>Set it back to <code>https://shopify-mobile-app-tau.vercel.app</code></td>
+</tr>
+<tr class="even">
+<td>Products from the <strong>old</strong> merchant appear</td>
+<td><code>SHOP_DOMAIN</code> was not saved, or the old app is still installed</td>
+<td>Save <code>config.ts</code>, uninstall the app from the phone, run again</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help-when-building-or-running-steps-0204">When building or running (Steps 02–04)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Why it happens</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>No matching client found for package name 'com.xxx'</code></td>
+<td><code>google-services.json</code> doesn't match the App ID</td>
+<td>Redo Step 03. <code>package_name</code> must equal <code>applicationId</code></td>
+</tr>
+<tr class="even">
+<td><code>Drive M: is already used</code></td>
+<td>The run script uses drive letter <code>M:</code></td>
+<td>Run <code>subst M: /d</code> in a terminal, then try again</td>
+</tr>
+<tr class="odd">
+<td>Error about file paths "longer than 260 characters"</td>
+<td>Windows path limit</td>
+<td>Move the project to a short folder like <code>D:\app</code>. Always use <code>npm run android</code>, not other commands</td>
+</tr>
+<tr class="even">
+<td>App installs, but nothing opens / "Activity class does not exist"</td>
+<td>App ID wasn't updated in <code>scripts/run-android.ps1</code></td>
+<td>Change <code>com.driptrip.app</code> on the last lines to your App ID</td>
+</tr>
+<tr class="odd">
+<td>Red error screen: "Unable to load script"</td>
+<td>The code server (Terminal 1) isn't running</td>
+<td>Run <code>npm start</code> in a separate terminal, then reload the app</td>
+</tr>
+<tr class="even">
+<td>Old icon still shows</td>
+<td>The phone cached the old icon</td>
+<td>Uninstall the app and install it again. Make sure you ran <code>generate-launcher-icons.ps1</code></td>
+</tr>
+<tr class="odd">
+<td>Welcome screen still has DripTrip colors or text</td>
+<td><code>src/config/stores/driptrip.json</code> wasn't edited</td>
+<td>Redo Step 02 Part 5</td>
+</tr>
+<tr class="even">
+<td>Home page looks simple (one banner + grid)</td>
+<td>No published design yet, or a home section points to a collection that doesn't exist</td>
+<td>Publish a design in our Shopify app. Check that every collection handle exists</td>
+</tr>
+<tr class="odd">
+<td>App crashes when opening the welcome screen after editing the JSON</td>
+<td>A color is not in <code>#RRGGBB</code> format, or a required field is missing</td>
+<td>Check all 8 colors look like <code>#1A2B3C</code>. Fonts must be <code>System</code> or <code>Georgia</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help-push-notifications-step-03">Push notifications (Step 03)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Why it happens</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phone never asks for notification permission</td>
+<td><code>REGISTRATION_KEY</code> is empty</td>
+<td>Add the key in <code>src/shopify/config.ts</code> (Step 01)</td>
+</tr>
+<tr class="even">
+<td>Permission allowed, but no notifications arrive</td>
+<td>The key was regenerated, or the backend isn't connected to Firebase</td>
+<td>Get a fresh key from Shopify Admin and update the app. Ask the backend team to check the Firebase link</td>
+</tr>
+<tr class="odd">
+<td>Notifications stopped for an old version</td>
+<td>Someone rotated the registration key</td>
+<td>Release an update with the new key</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help-release-and-google-play-step-05">Release and Google Play (Step 05)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Why it happens</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Play Console: "signed in debug mode"</td>
+<td><code>android/keystore.properties</code> is missing</td>
+<td>Create it (Step 05 Part 1) and build again</td>
+</tr>
+<tr class="even">
+<td>Play Console: "Version code already used"</td>
+<td><code>versionCode</code> wasn't increased</td>
+<td>Add +1 to <code>versionCode</code> in <code>android/app/build.gradle</code></td>
+</tr>
+<tr class="odd">
+<td>Play Console: "package name already exists"</td>
+<td>Another app already uses that App ID</td>
+<td>Choose a new App ID, then redo Steps 02 and 03</td>
+</tr>
+<tr class="even">
+<td>Play Console: "wrong signing key" on an update</td>
+<td>You built with a different keystore</td>
+<td>Use the <strong>original</strong> keystore from backup. A lost keystore can't be recovered. Contact Google Play support for an upload-key reset</td>
+</tr>
+<tr class="odd">
+<td><code>robocopy failed</code> during build</td>
+<td>A file in <code>C:\dtrip</code> is locked</td>
+<td>Close other terminals and editors using <code>C:\dtrip</code>, then run again</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help-still-stuck">Still stuck?</h2>
+<p>Send these to your team lead:</p>
+<ol type="1">
+<li>The step number and the exact line you were on</li>
+<li>A screenshot of the error, or the full red text from the terminal</li>
+<li>The merchant's store address and App ID</li>
+</ol>
+</article></section></main>
+<script>
+const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s),boxes=all('input[type=checkbox]'),side=one('aside'),q=one('#q'),out=one('#results'),chapters=all('article')
+function update(){let n=boxes.filter(x=>x.checked).length;one('#count').textContent=n+' of '+boxes.length+' checks complete';one('progress').value=n/boxes.length;try{localStorage.setItem('merchantSetupV1',JSON.stringify(boxes.map(x=>x.checked)))}catch{}}
+let saved=[];try{saved=JSON.parse(localStorage.merchantSetupV1)}catch{}
+boxes.forEach((x,i)=>{x.checked=!!saved[i];x.onchange=update});update()
+one('#reset').onclick=()=>{if(confirm('Clear all checklist progress?')){boxes.forEach(x=>x.checked=false);update()}}
+one('#menu').onclick=()=>side.classList.toggle('open')
+side.querySelector('nav').onclick=()=>side.classList.remove('open')
+function active(){let n=chapters.filter(x=>x.getBoundingClientRect().top<145).length-1;all('nav a').forEach((a,i)=>a.classList.toggle('on',i===Math.max(n,0)))}
+onscroll=active;active()
+const index=all('article h1,article h2,article h3,article p,article li,article tr,article pre').map((x,i)=>{x.id||='item'+i;x.style.scrollMarginTop='88px';return [x.id,x.closest('article').querySelector('h1').innerText,x.textContent.replace(/\s+/g,' ')]})
+q.oninput=()=>{out.replaceChildren();let t=q.value.trim().toLowerCase();if(!t)return;for(let [id,title,s] of index){let k=s.toLowerCase().indexOf(t);if(k<0)continue;let a=document.createElement('a');a.href='#'+id;a.textContent=title+' › '+s.slice(Math.max(0,k-35),k+100);out.append(a)}if(!out.children.length)out.appendChild(document.createElement('span')).textContent='No matching sections'}
+document.addEventListener('click',e=>{if(e.target!==q)out.replaceChildren()})
+q.onfocus=q.oninput;q.onkeydown=e=>{if(e.key==='Enter')out.querySelector('a')?.click();if(e.key==='Escape')out.replaceChildren()}
+all('pre').forEach(p=>{let b=document.createElement('button'),s=p.innerText;b.textContent='Copy';p.prepend(b);b.onclick=async()=>{try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(p.querySelector('code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)}})
+const outline=one('#outline'),links=all('nav a')
+chapters.forEach((c,i)=>{
+ let row=document.createElement('div');row.className='pager'
+ for(let j of [i-1,i+1])if(links[j]){let a=document.createElement('a');a.href=links[j].hash;a.textContent=(j<i?'← ':'')+links[j].lastChild.textContent+(j>i?' →':'');row.append(a)}
+ c.append(row)
+})
+let heads=[]
+function mark(){let n=Math.max(0,heads.filter(h=>h.getBoundingClientRect().top<155).length-1);all('#outline a').forEach((a,i)=>a.classList.toggle('on',i===n))}
+function route(){
+ let t=document.getElementById(location.hash.slice(1))||chapters[0],c=t.closest('article')||chapters[0]
+ chapters.forEach((v,i)=>{v.hidden=v!==c;links[i].classList.toggle('on',v===c)})
+ heads=[...c.querySelectorAll('h2')];outline.innerHTML='<strong>On this page</strong>'
+ heads.forEach(h=>{let a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;outline.append(a)})
+ side.classList.remove('open');out.replaceChildren();q.value=''
+ if(t===c||t===one('section'))scrollTo(0,0);else t.scrollIntoView()
+ mark();document.title=c.querySelector('h1').textContent+' | Merchant Docs'
+}
+onscroll=mark;onhashchange=route;route()
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape')side.classList.remove('open')})
+</script></html>

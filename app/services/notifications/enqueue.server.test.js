@@ -42,11 +42,20 @@ function createDb(status = "DRAFT") {
   };
 }
 
-test("production queue client requires an OIDC role", async () => {
+test("production queue client requires AWS credentials or an OIDC role", async () => {
   await assert.rejects(
     () => createQueueClient({ AWS_REGION: "ap-south-1" }),
     /AWS_ROLE_ARN/,
   );
+});
+
+test("droplet queue client accepts standard AWS IAM credentials", async () => {
+  const client = await createQueueClient({
+    AWS_REGION: "ap-south-1",
+    AWS_ACCESS_KEY_ID: "AKIA_TEST_KEY",
+    AWS_SECRET_ACCESS_KEY: "test_secret_key",
+  });
+  assert.equal(typeof client.send, "function");
 });
 
 test("local ElasticMQ does not use AWS keys", async () => {

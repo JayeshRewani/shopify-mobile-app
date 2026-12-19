@@ -1,12 +1,19 @@
-name: Deploy
+name: Deploy to DigitalOcean Droplet
 
 on:
   push:
     branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Lint is not gated here because the existing codebase does not pass it yet.
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,22 +27,88 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Apply database migrations
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          DIRECT_URL: ${{ secrets.DIRECT_URL }}
-        run: npx prisma migrate deploy
+      - name: Test
+        run: npm test
 
-      - name: Pull Vercel settings
+      - name: Build
         env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+          SHOPIFY_APP_URL: https://example.com
+          SHOPIFY_API_KEY: ci
+          SHOPIFY_API_SECRET: ci
+          SCOPES: read_products
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?pgbouncer=true
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+        run: npm run build
 
-      - name: Deploy to Vercel
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Prepare production env file
         env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+          if [ -z "$ENV_FILE" ]; then
+            echo "::error::ENV_FILE secret is missing or empty."
+            exit 1
+          fi
+          ENV_FILE_B64=$(printf '%s\n' "$ENV_FILE" | base64 -w0)
+          echo "::add-mask::$ENV_FILE_B64"
+          echo "ENV_FILE_B64=$ENV_FILE_B64" >> "$GITHUB_ENV"
+          echo "DEPLOY_SHA=${{ github.sha }}" >> "$GITHUB_ENV"
+
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: ${{ secrets.DROPLET_PORT || 22 }}
+          command_timeout: 15m
+          envs: ENV_FILE_B64,DEPLOY_SHA
+          script: |
+            set -e
+            APP_DIR="${{ secrets.DROPLET_APP_DIR || '/root/appmint' }}"
+            cd "$APP_DIR"
+
+            echo "==> Checking out $DEPLOY_SHA"
+            git fetch --prune origin
+            git reset --hard "$DEPLOY_SHA"
+
+            echo "==> Writing .env from ENV_FILE secret"
+            umask 077
+            printf '%s' "$ENV_FILE_B64" | base64 -d > .env.tmp
+            mv .env.tmp .env
+            chmod 600 .env
+
+            echo "==> Installing dependencies"
+            npm ci
+
+            echo "==> Applying database migrations"
+            npx prisma migrate deploy
+
+            echo "==> Building"
+            npm run build
+
+            echo "==> Restarting app"
+            # A process started earlier with `pm2 start npm` would not pick up .env; replace it once.
+            if pm2 jlist | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));const p=l.find(x=>x.name==="appmint");process.exit(p&&!String(p.pm2_env.pm_exec_path).includes("@react-router/serve")?0:1)'; then
+              pm2 delete appmint
+            fi
+            pm2 startOrReload ecosystem.config.cjs --update-env
+            pm2 save
+
+            echo "==> Health check"
+            PORT=$(grep -E '^PORT=' .env | tail -n1 | cut -d= -f2 | tr -d '"'"'"' ')
+            PORT=${PORT:-3000}
+            for i in $(seq 1 20); do
+              if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/"; then
+                echo "App is up on port $PORT"
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "App did not respond on port $PORT"
+            pm2 logs appmint --lines 50 --nostream
+            exit 1

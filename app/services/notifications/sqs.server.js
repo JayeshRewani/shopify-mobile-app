@@ -59,8 +59,28 @@ export async function createQueueClient(env = process.env, request = null) {
       },
     });
   }
+  const accessKeyId =
+    typeof env.AWS_ACCESS_KEY_ID === "string" ? env.AWS_ACCESS_KEY_ID.trim() : "";
+  const secretAccessKey =
+    typeof env.AWS_SECRET_ACCESS_KEY === "string" ? env.AWS_SECRET_ACCESS_KEY.trim() : "";
+  const sessionToken =
+    typeof env.AWS_SESSION_TOKEN === "string" ? env.AWS_SESSION_TOKEN.trim() : "";
+
+  if (accessKeyId && secretAccessKey) {
+    return new SQSClient({
+      region,
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+        ...(sessionToken ? { sessionToken } : {}),
+      },
+    });
+  }
+
   if (!env.AWS_ROLE_ARN) {
-    throw new Error("AWS_ROLE_ARN is required when SQS_ENDPOINT is not set.");
+    throw new Error(
+      "AWS credentials (AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY) or AWS_ROLE_ARN are required when SQS_ENDPOINT is not set.",
+    );
   }
 
   const { token } = resolveRequestOidcToken(request, env);

@@ -40,16 +40,22 @@ export function verifyMobileSessionToken(
   }
 }
 
+// /account/orders/<token> links are hex order tokens, not customer ids, so they
+// must never be used here: a leading digit would collide across customers.
 export function parseCustomerIdFromAccountHtml(html) {
   const match =
-    html.match(/\/account\/orders\/(\d+)/) ||
-    html.match(/customer_id["']?\s*[:=]\s*["']?(\d+)/i) ||
+    html.match(/"customerId"\s*:\s*"?(\d+)/) ||
+    html.match(/"cid"\s*:\s*(\d+)/) ||
+    html.match(/"customer"\s*:\s*\{\s*"id"\s*:\s*"?(\d+)/) ||
     html.match(/gid:\/\/shopify\/Customer\/(\d+)/);
   if (!match) return null;
   return `gid://shopify/Customer/${match[1]}`;
 }
 
+// A plain mailto: on the page is usually the store's contact address.
 export function parseEmailFromAccountHtml(html) {
-  const match = html.match(/mailto:([^"'>\s]+)/i);
-  return match ? decodeURIComponent(match[1]) : null;
+  const match =
+    html.match(/"customer"\s*:\s*\{[^{}]*?"email"\s*:\s*"([^"]+@[^"]+)"/) ||
+    html.match(/\bcustomer\s*:\s*"([^"\s]+@[^"\s]+)"/);
+  return match ? match[1] : null;
 }

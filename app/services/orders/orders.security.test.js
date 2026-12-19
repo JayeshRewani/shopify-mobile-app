@@ -10,6 +10,8 @@ import {
 } from "./order-map.js";
 import {
   issueMobileSessionToken,
+  parseCustomerIdFromAccountHtml,
+  parseEmailFromAccountHtml,
   verifyMobileSessionToken,
 } from "./customer-session.js";
 import { createMemoryRateLimit } from "./rate-limit.js";
@@ -410,11 +412,28 @@ describe("classic session exchange", () => {
       clientIp: "9.9.9.9",
       probeAccountHtml: async () => ({
         ok: true,
-        html: '<a href="/account/orders/123">Order</a> mailto:a@example.com',
+        html: '<a href="/account/orders/5c062ce5">Order</a> mailto:help@store.com <script>var meta = {"page":{"customerId":123}};</script> {"customer":{"id":"123","email":"a@example.com"}}',
       }),
     });
     assert.equal(good.ok, true);
     const claims = verifyMobileSessionToken(SECRET, good.body.mobileSessionToken);
     assert.equal(claims?.customerId, "gid://shopify/Customer/123");
+    assert.equal(claims?.email, "a@example.com");
+  });
+});
+
+describe("account html parsing", () => {
+  it("ignores hex order tokens in /account/orders links", () => {
+    const html =
+      '<a href="/account/orders/5c062ce504a52d72">#1</a><script>__st={"cid":8971335467208};</script>';
+    assert.equal(
+      parseCustomerIdFromAccountHtml(html),
+      "gid://shopify/Customer/8971335467208",
+    );
+  });
+
+  it("returns null when the page has no customer id", () => {
+    assert.equal(parseCustomerIdFromAccountHtml('<a href="/account/orders/5c06">#1</a>'), null);
+    assert.equal(parseEmailFromAccountHtml("mailto:help@store.com"), null);
   });
 });
